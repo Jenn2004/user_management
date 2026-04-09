@@ -1,7 +1,17 @@
 package project.user.management.controller;
 
+import java.util.List;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import project.user.management.dto.UsersRequestDto;
+import project.user.management.dto.UsersResponseDto;
+import project.user.management.entity.Users;
 import project.user.management.service.UsersService;
 
 @RestController
@@ -13,5 +23,27 @@ public class UsersController {
 		super();
 		this.service = service;
 	}
+	
+	    @PostMapping("/register")
+		public String register(@RequestBody UsersResponseDto user) {
+			return service.register(user);
+		}
+	    @GetMapping("/searchUser/{id}")
+		public UsersRequestDto searchUser(@PathVariable Long id) {
+			return service.searchUser(id);
+		}
+	    @GetMapping("/viewAllUsers")
+		public List<UsersRequestDto> viewAllUsers() {
+			return service.viewAllUsers();
+		}
+	    @PutMapping("/updateUser")
+		public String updateUser(@RequestBody Users user) {
+			return service.updateUser(user);
+		}
+	    @GetMapping("/deleteUser/{id}")
+		public String deleteUser(@PathVariable Long id) {
+			return service.deleteUser(id);
+		}
+	
 	
 }

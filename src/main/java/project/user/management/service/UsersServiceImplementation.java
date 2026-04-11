@@ -1,6 +1,8 @@
 package project.user.management.service;
 
 import java.util.List;
+import java.util.stream.Collectors;
+
 
 import org.springframework.stereotype.Service;
 
@@ -19,20 +21,56 @@ public class UsersServiceImplementation implements UsersService{
 	}
 
 	@Override
-	public String register(UsersResponseDto user) {
+	public String register(UsersRequestDto userDto) {
+		Users user = new Users();
+		user.setUsername(userDto.getUsername());
+		user.setEmail(userDto.getEmail());
+		user.setPassword(userDto.getPassword());
+		user.setMobile(userDto.getMobile());
+		user.setDob(userDto.getDob());
+		user.setGender(userDto.getGender());
+		user.setAddress(userDto.getAddress());
+		user.setDpUrl(userDto.getDpUrl());
+		repo.save(user);
+		
 		return "User registered successfully";
 	}
 
 	@Override
-	public UsersRequestDto searchUser(Long id) {
+	public UsersResponseDto searchUser(Long id) {
+		Users user = repo.findById(id).get();
+		UsersResponseDto userDto = new UsersResponseDto();
+		userDto.setUsername(user.getUsername());
+		userDto.setEmail(user.getEmail());
+		userDto.setMobile(user.getMobile());
+		userDto.setDob(user.getDob());
+		userDto.setGender(user.getGender());
+		userDto.setAddress(user.getAddress());
+		userDto.setDpUrl(user.getDpUrl());
 		
-		return null;
+		return userDto;
 	}
 
 	@Override
-	public List<UsersRequestDto> viewAllUsers() {
-	
-		return null;
+	public List<UsersResponseDto> viewAllUsers() {
+	 
+	    return repo.findAll()
+	    .stream()
+	    .map(user-> {
+	    	    UsersResponseDto dto = new UsersResponseDto();
+	    	    dto.setUsername(user.getUsername());
+	    	    dto.setEmail(user.getEmail());
+	    	    dto.setMobile(user.getMobile());
+	    	    dto.setDob(user.getDob());
+	    	    dto.setGender(user.getGender());
+	    	    dto.setAddress(user.getAddress());
+	    	    dto.setDpUrl(user.getDpUrl());
+	    	    return dto;
+	    	    
+	    })
+	    .collect(Collectors.toList());
+	    
+	    
 	}
 
 	@Override

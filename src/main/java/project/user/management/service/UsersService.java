@@ -8,9 +8,9 @@ import project.user.management.entity.Users;
 
 public interface UsersService {
 
-	String register(UsersResponseDto user);
-	UsersRequestDto searchUser(Long id);
-	List<UsersRequestDto> viewAllUsers();
+	String register(UsersRequestDto user);
+	UsersResponseDto searchUser(Long id);
+	List<UsersResponseDto> viewAllUsers();
 	String updateUser(Users user);
 	String deleteUser(Long id);
 }

@@ -25,15 +25,15 @@ public class UsersController {
 	}
 	
 	    @PostMapping("/register")
-		public String register(@RequestBody UsersResponseDto user) {
+		public String register(@RequestBody UsersRequestDto user) {
 			return service.register(user);
 		}
 	    @GetMapping("/searchUser/{id}")
-		public UsersRequestDto searchUser(@PathVariable Long id) {
+		public UsersResponseDto searchUser(@PathVariable Long id) {
 			return service.searchUser(id);
 		}
 	    @GetMapping("/viewAllUsers")
-		public List<UsersRequestDto> viewAllUsers() {
+		public List<UsersResponseDto> viewAllUsers() {
 			return service.viewAllUsers();
 		}
 	    @PutMapping("/updateUser")
